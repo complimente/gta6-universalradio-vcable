@@ -272,8 +272,6 @@ volume_db = 3
 Based on the original GTA VI Spotify Radio project.
 
 - Original project: [GTA VI Spotify Radio](ССЫЛКА_НА_ОРИГИНАЛ)
-- Original author: [AUTHOR](ССЫЛКА_НА_АВТОРА)
-- Universal Radio Edition: [YOUR_NAME](ССЫЛКА_НА_ТВОЙ_ПРОФИЛЬ)
 - Virtual Audio Cable: [VB-Audio](https://vb-audio.com/Cable/)
 
 Special thanks to the original developer for making this project possible.
@@ -295,6 +293,4 @@ Rockstar Games, Take-Two Interactive, Spotify, SoundCloud or VB-Audio.
 This project does not provide access to copyrighted music or bypass
 music service subscriptions. It only routes existing audio playback.
 
-## License
 
-See the original [LICENSE](LICENSE) file for licensing information.
