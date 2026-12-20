@@ -1,2 +1,300 @@
 # gta6-universalradio-vcable
 Play your own music through GTA VI's in-game radio using VB-CABLE. Supports SoundCloud, YouTube, Spotify, local music players and virtually any Windows audio source. No Spotify required.
+# GTA VI — Universal Radio
+
+![Platform](https://img.shields.io/badge/Platform-Windows-blue)
+![Language](https://img.shields.io/badge/Language-Rust-orange)
+![Version](https://img.shields.io/badge/Version-1.0.0-green)
+![Spotify](https://img.shields.io/badge/Spotify-Not%20Required-brightgreen)
+
+**Listen to your own music through GTA VI's in-game radio from virtually any audio source.**
+
+Universal Radio is a modified version of GTA VI Spotify Radio that introduces virtual audio cable support and removes the mandatory Spotify playback dependency.
+
+Unlike simply playing music in the background, this modification routes your audio through the game's radio system, preserving in-game audio effects and spatial sound.
+
+No Spotify installation, API keys or additional music service authentication within the mod are required.
+
+---
+
+## Features
+
+- Custom music through the in-game radio station.
+- Universal audio capture using VB-CABLE.
+- No mandatory Spotify dependency.
+- Support for browsers and desktop music players.
+- Support for local music files.
+- In-game spatial audio and vehicle acoustics.
+- Natural audio attenuation when leaving a vehicle.
+- Configurable playback volume.
+- Original radio stations remain functional.
+- 48 kHz stereo floating-point audio capture.
+- Publicly available source code.
+
+## Supported Audio Sources
+
+| Application | Support |
+|---|---|
+| SoundCloud | Tested |
+| YouTube | Via virtual audio cable |
+| YouTube Music | Via virtual audio cable |
+| Yandex Music | Via virtual audio cable |
+| VK Music | Via virtual audio cable |
+| Spotify | Via virtual audio cable |
+| Apple Music | Via virtual audio cable |
+| AIMP | Via virtual audio cable |
+| VLC | Via virtual audio cable |
+| foobar2000 | Via virtual audio cable |
+| Internet Radio | Via virtual audio cable |
+| Local MP3, FLAC and WAV files | Via compatible player |
+
+Any application capable of routing its audio output to a virtual audio device should work.
+
+Only SoundCloud has been individually tested so far.
+
+## How It Works
+
+```text
+Music Player / Browser
+          ↓
+      CABLE Input
+          ↓
+    VB-Audio Virtual Cable
+          ↓
+      CABLE Output
+          ↓
+     Universal Radio
+          ↓
+     GTA VI Radio System
+          ↓
+   Headphones / Speakers
+```
+
+## Requirements
+
+- Compatible GTA VI game build.
+- Windows.
+- Compatible VODKA mod loader.
+- VB-Audio Virtual Cable.
+
+## Download
+
+Download the latest version from the [Releases](../../releases/latest) section.
+
+Download VB-CABLE from the official website:
+
+https://vb-audio.com/Cable/
+
+## Installation
+
+1. Download the latest release.
+2. Install a compatible VODKA mod loader.
+3. Remove the original Spotify Radio mod if previously installed.
+4. Extract `vi_radio.asi` and `vi_radio.toml` into `vodka/mods/`.
+5. Install VB-Audio Virtual Cable.
+6. Restart your computer.
+7. Open your preferred music application.
+8. Set its audio output device to `CABLE Input (VB-Audio Virtual Cable)`.
+9. Start playing music.
+10. Launch the game.
+11. Enter a vehicle and select the Spotify radio station.
+
+The original Spotify station name and icon are currently preserved.
+
+## Configuration
+
+Edit `vi_radio.toml` using any text editor.
+
+```toml
+capture_device = "CABLE Output"
+
+volume_db = 3
+
+world_radios = false
+
+pause_on_start = false
+continuous_playback = false
+normalize_local_files = false
+album_art = false
+controller_skip = false
+```
+
+### Volume Settings
+
+| Value | Description |
+|---|---|
+| -6 | Reduced volume |
+| 0 | Default volume |
+| 3 | Slightly louder |
+| 6 | Increased volume |
+| 8 | High volume |
+| 10 | Maximum gain |
+
+Recommended values: `3` to `6`.
+
+Restart the game after changing the configuration.
+
+## Known Limitations
+
+- Track metadata is not available in virtual cable mode.
+- Album artwork is not available in virtual cable mode.
+- Music playback is controlled through the external application.
+- Controller track switching is not supported in cable mode.
+- Compatibility depends on the game build.
+- Intended for single-player use.
+
+## Troubleshooting
+
+### No audio
+
+Make sure your music application is using:
+
+`CABLE Input (VB-Audio Virtual Cable)`
+
+And the configuration contains:
+
+```toml
+capture_device = "CABLE Output"
+```
+
+### Double audio
+
+Disable "Listen to this device" in the recording device properties of CABLE Output.
+
+### Audio distortion
+
+Decrease the `volume_db` value.
+
+### No music outside the game
+
+This is expected when audio is routed through the virtual cable.
+
+Change your music application's output device back to your headphones or speakers to restore normal playback.
+
+---
+
+# 🇷🇺 Русский
+
+## GTA VI — Своя музыка на радио из любого приложения
+
+Модификация позволяет слушать собственную музыку через внутриигровую радиостанцию GTA VI практически из любого приложения или браузера.
+
+В отличие от оригинальной модификации GTA VI Spotify Radio, данная версия не требует установленного и запущенного Spotify.
+
+Для передачи звука используется виртуальный аудиокабель VB-CABLE.
+
+Музыка воспроизводится непосредственно через игровой аудиомикшер, благодаря чему сохраняются эффекты автомобильной акустики, пространственное звучание и естественное приглушение музыки при выходе из автомобиля.
+
+## Возможности
+
+- Воспроизведение собственной музыки через игровое радио.
+- Поддержка браузеров и музыкальных проигрывателей.
+- Отсутствие обязательной привязки к Spotify.
+- Поддержка локальных музыкальных файлов.
+- Сохранение игровых звуковых эффектов.
+- Регулировка громкости через конфигурационный файл.
+- Сохранение стандартных радиостанций.
+- Отсутствие необходимости вводить логины, пароли и API-ключи в модификацию.
+
+## Установка
+
+1. Скачайте последнюю версию модификации в разделе [Releases](../../releases/latest).
+2. Установите совместимый загрузчик модов VODKA.
+3. Удалите оригинальную версию Spotify Radio, если она установлена.
+4. Поместите `vi_radio.asi` и `vi_radio.toml` в папку `vodka/mods/`.
+5. Скачайте и установите [VB-CABLE](https://vb-audio.com/Cable/).
+6. Перезагрузите компьютер.
+7. Запустите музыкальное приложение или браузер.
+8. Выберите устройство вывода `CABLE Input (VB-Audio Virtual Cable)`.
+9. Включите музыку.
+10. Запустите игру.
+11. Сядьте в автомобиль и выберите радиостанцию Spotify.
+
+## Настройка через Windows
+
+Если музыкальное приложение не поддерживает самостоятельный выбор устройства вывода:
+
+1. Запустите воспроизведение музыки.
+2. Откройте параметры Windows.
+3. Перейдите в Система → Звук → Микшер громкости.
+4. Найдите нужное приложение.
+5. Выберите устройство вывода CABLE Input.
+6. При необходимости перезапустите приложение.
+
+**Важно:** не устанавливайте CABLE Input устройством вывода по умолчанию для всей системы.
+
+Устройство вывода игры должно оставаться вашими наушниками или колонками.
+
+## Настройка громкости
+
+Откройте файл `vi_radio.toml`.
+
+```toml
+volume_db = 3
+```
+
+Рекомендуемое значение — от 3 до 6.
+
+Максимальное значение — 10.
+
+Если появляются искажения звука, уменьшите значение громкости.
+
+## Частые вопросы
+
+### Нужно ли устанавливать Spotify?
+
+Нет. В режиме виртуального кабеля Spotify не требуется.
+
+### Можно ли слушать музыку из YouTube?
+
+Да, если направить звук браузера через виртуальный аудиокабель.
+
+### Можно ли слушать скачанную музыку?
+
+Да, через любой совместимый музыкальный проигрыватель.
+
+### Почему радиостанция называется Spotify?
+
+Название и иконка остались от оригинальной модификации.
+
+### Как переключать музыку?
+
+Через приложение, из которого воспроизводится музыка.
+
+### Почему музыка слышна дважды?
+
+Отключите функцию «Прослушивать с данного устройства» в свойствах CABLE Output.
+
+---
+
+## Credits / Благодарности
+
+Based on the original GTA VI Spotify Radio project.
+
+- Original project: [GTA VI Spotify Radio](ССЫЛКА_НА_ОРИГИНАЛ)
+- Original author: [AUTHOR](ССЫЛКА_НА_АВТОРА)
+- Universal Radio Edition: [YOUR_NAME](ССЫЛКА_НА_ТВОЙ_ПРОФИЛЬ)
+- Virtual Audio Cable: [VB-Audio](https://vb-audio.com/Cable/)
+
+Special thanks to the original developer for making this project possible.
+
+## Philosophy / О проекте
+
+Free access. Public source code. No mandatory Telegram subscriptions.
+No advertising redirects. No unnecessary registrations.
+
+Бесплатное распространение. Открытые исходники.
+Никаких обязательных подписок на Telegram-каналы,
+рекламных ссылок и дополнительных регистраций.
+
+## Disclaimer
+
+This is an unofficial community modification and is not affiliated with
+Rockstar Games, Take-Two Interactive, Spotify, SoundCloud or VB-Audio.
+
+This project does not provide access to copyrighted music or bypass
+music service subscriptions. It only routes existing audio playback.
+
+## License
+
+See the original [LICENSE](LICENSE) file for licensing information.
