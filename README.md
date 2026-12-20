@@ -2,7 +2,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue)
 ![Language](https://img.shields.io/badge/Language-Rust-orange)
-![Release](https://img.shields.io/github/v/release/complimente/gta6-universalradio-vcable)
+![Version](https://img.shields.io/badge/Version-1.0.1-blue)
 ![License](https://img.shields.io/badge/License-Other-lightgrey)
 ![Spotify](https://img.shields.io/badge/Spotify-Not%20Required-brightgreen)
 
