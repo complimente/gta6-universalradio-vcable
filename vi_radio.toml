@@ -1,0 +1,12 @@
+capture_device = "CABLE Output"
+
+volume_db = 3
+
+pause_on_start = false
+continuous_playback = false
+
+normalize_local_files = false
+album_art = false
+controller_skip = false
+
+world_radios = false
