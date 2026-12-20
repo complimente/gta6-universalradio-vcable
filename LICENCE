@@ -1,0 +1,63 @@
+GTA VI Universal Radio — VB-CABLE Edition
+
+Copyright (c) 2026 complimente
+For original modifications only.
+
+Repository:
+https://github.com/complimente/gta6-universalradio-vcable
+
+This project is a modified version of GTA VI Spotify Radio.
+
+All rights to the original source code belong to their respective
+authors. The original project remains subject to its original
+license and copyright notices.
+
+Modifications include:
+
+- VB-CABLE virtual audio capture support.
+- Independent audio playback without Spotify.
+- Universal audio source compatibility.
+- Audio feeding and playback fixes.
+- Configuration and documentation improvements.
+
+The modifications are intended to be freely available to the
+community under the applicable terms of the original project.
+
+This software is provided "AS IS", without warranty of any kind,
+express or implied, including but not limited to the warranties
+of merchantability, fitness for a particular purpose and
+noninfringement.
+
+In no event shall the authors or contributors be liable for any
+claim, damages or other liability arising from the use of this
+software, to the extent permitted by applicable law.
+
+THIRD-PARTY SOFTWARE
+
+VB-Audio Virtual Cable is developed and distributed by VB-Audio
+Software under its own licensing terms.
+
+https://vb-audio.com/Cable/
+
+DISCLAIMER
+
+This is an unofficial, independent community modification.
+
+This project is not affiliated with, endorsed by or sponsored by
+Rockstar Games, Take-Two Interactive, Spotify, SoundCloud,
+VB-Audio Software or any other music streaming service.
+
+All trademarks, product names and registered trademarks are
+the property of their respective owners.
+
+This project does not distribute copyrighted music, bypass
+subscription requirements or provide unauthorized access to
+third-party services.
+
+It only routes audio already being played on the user's computer.
+
+This modification is intended for single-player use only.
+
+Original licensing terms apply to the original source code and
+must be respected when using, modifying or redistributing this
+project.
