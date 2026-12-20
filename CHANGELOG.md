@@ -19,7 +19,6 @@ Repository housekeeping release — no changes to the mod binary or its default 
 - `.gitignore` for Windows, macOS, editor and build artifacts.
 - This changelog.
 - Annotated Git tags `v1.0.0` and `v1.0.1`.
-- GitHub repository topics.
 
 ## v1.0.0 — 2026-12-20
 
