@@ -2,7 +2,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue)
 ![Language](https://img.shields.io/badge/Language-Rust-orange)
-![Version](https://img.shields.io/badge/Version-1.0.1-blue)
+![Version](https://img.shields.io/badge/Version-1.0.2-blue)
 ![License](https://img.shields.io/badge/License-Other-lightgrey)
 ![Spotify](https://img.shields.io/badge/Spotify-Not%20Required-brightgreen)
 
@@ -125,6 +125,8 @@ Edit `vi_radio.toml` using any text editor.
 ```toml
 capture_device = "CABLE Output"
 
+auto_update = "off"
+
 volume_db = 3
 
 pause_on_start = false
@@ -136,6 +138,8 @@ controller_skip = false
 
 world_radios = false
 ```
+
+`auto_update = "off"` is strongly recommended (and enforced by the VB-CABLE build of `vi_radio.asi`) so the upstream GTA VI Spotify Radio updater never replaces this mod with an official release that lacks VB-CABLE support.
 
 ### Volume Settings
 
@@ -173,7 +177,10 @@ And the configuration contains:
 
 ```toml
 capture_device = "CABLE Output"
+auto_update = "off"
 ```
+
+Check `vi_radio.log` in `vodka/mods/`. If you see `beat: Spotify is not running; waiting` and `spotify=not running` with no `cable:` lines (even though the Windows volume meter moves when music is playing), an official upstream version of GTA VI Spotify Radio overwrote `vi_radio.asi`. Replace `vi_radio.asi` with the VB-CABLE build from this repository, set `auto_update = "off"` in `vi_radio.toml`, and remove `vi_radio_update.txt` (and `vi_radio.asi.old` / `vi_radio.asi.new` if present).
 
 ### Double audio
 
@@ -258,6 +265,16 @@ volume_db = 3
 Если появляются искажения звука, уменьшите значение громкости.
 
 ### Частые вопросы
+
+#### Почему внезапно пропал звук в игре, хотя ползунок громкости в Windows двигается?
+
+Проверьте файл `vi_radio.log` в папке `vodka/mods/`. Если в свежих сессиях нет строк `cable:`, но есть `beat: Spotify is not running; waiting` и `spotify=not running`, значит встроенный автоапдейтер перезаписал `vi_radio.asi` официальной версией `0.3.4` от `c4k3ss/GTA-VI-Spotify-Radio` (без поддержки VB-CABLE). Музыка при этом продолжает идти в `CABLE Input`, поэтому индикатор громкости в Windows двигается, но игре нечего захватывать с `CABLE Output`.
+
+Чтобы исправить:
+1. Замените `vi_radio.asi` в `vodka/mods/` на файл из этого репозитория (в нём автообновление отключено).
+2. Добавьте в `vi_radio.toml` строку `auto_update = "off"`.
+3. Удалите `vi_radio_update.txt` (а также `vi_radio.asi.old` и `vi_radio.asi.new`, если они есть).
+4. Убедитесь, что музыкальное приложение по-прежнему выводит звук на `CABLE Input (VB-Audio Virtual Cable)`, а в `vi_radio.toml` задано `capture_device = "CABLE Output"`.
 
 #### Нужно ли устанавливать Spotify?
 

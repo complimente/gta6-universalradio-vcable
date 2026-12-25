@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## v1.0.2 — 2026-12-25
+
+### Fixed
+
+- Disabled the upstream GitHub auto-updater in `vi_radio.asi` (`0.3.4-rc.1` VB-CABLE build) so official upstream releases from `c4k3ss/GTA-VI-Spotify-Radio` can no longer silently overwrite this VB-CABLE build and delete `vi_radio.asi.old` on the next launch.
+
+### Changed
+
+- Added `auto_update = "off"` to `vi_radio.toml` and documented the setting and the upstream-overwrite troubleshooting steps in `README.md` (EN and RU).
+- Updated the README version badge to `1.0.2`.
+
 ## v1.0.1 — 2026-12-20
 
 Repository housekeeping release — no changes to the mod binary or its default configuration.
